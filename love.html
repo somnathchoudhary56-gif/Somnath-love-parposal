@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Wife ANU ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe6e6, #ffb3b3);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+        h1 {
+            color: #d63031;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #4d4d4d;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+        .btn:hover {
+            background-color: #ee5253;
+            transform: scale(1.05);
+        }
+        .hidden-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .rose {
+            font-size: 4rem;
+            margin: 15px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: rgba(255, 71, 87, 0.6);
+            font-size: 20px;
+            animation: fly 5s linear infinite;
+            bottom: -20px;
+            user-select: none;
+        }
+        @keyframes fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div id="initialState">
+            <h1>Hey Beautiful! ❤️</h1>
+            <p>Aapke liye ek chota sa message hai mere paas. Please neeche diye gaye button par click karein...</p>
+            <button class="btn" onclick="revealLove()">Click Here ✨</button>
+        </div>
+
+        <div id="secretMessage" class="hidden-content">
+            <div class="rose">🌹</div>
+            <h1>I Love You So Much!My Wife ❤️</h1>
+            <p>Meri zindagi me aane ke liye aur isse itna khoobsurat banane ke liye Thank You. Aap meri khushi ho, meri duniya ho! Anu ji 💖</p>
+            <p style="font-size: 0.9rem; font-style: italic; color: #777;">- Aapka Hubby Avay </p>
+        </div>
+    </div>
+
+    <script>
+        function revealLove() {
+            // Hide initial message smoothly
+            document.getElementById('initialState').style.display = 'none';
+            
+            // Show hidden romantic content
+            const secret = document.getElementById('secretMessage');
+            secret.style.display = 'block';
+            setTimeout(() => {
+                secret.style.opacity = '1';
+            }, 50);
+
+            // Start heart shower
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
